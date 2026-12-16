@@ -44,8 +44,8 @@ body { background: #F3EDE4; }
   .portfolio-project { align-self: start; }
 }
 @font-face {
-  font-family: 'Nunito Portfolio';
-  src: url('./portfolio-nunito.woff2') format('woff2');
+  font-family: 'Inter Portfolio';
+  src: url('./portfolio-inter.woff2') format('woff2');
   font-weight: 400 800;
   font-style: normal;
   font-display: swap;
@@ -59,7 +59,7 @@ html:has(.portfolio-shell), body:has(.portfolio-shell), .site-card:has(.portfoli
   --portfolio-link-text: #79501E;
   --portfolio-rule: #d9c8b5;
   color: var(--portfolio-espresso);
-  font-family: 'Nunito Portfolio', ui-rounded, 'Trebuchet MS', sans-serif;
+  font-family: 'Inter Portfolio', system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -98,6 +98,25 @@ html:has(.portfolio-shell), body:has(.portfolio-shell), .site-card:has(.portfoli
 .portfolio-shell .portfolio-project .site-text, .portfolio-shell .portfolio-about .site-text { font-size: 18px; line-height: 1.45; }
 .portfolio-shell .portfolio-project .site-p, .portfolio-shell .portfolio-about .site-p { font-size: inherit; line-height: inherit; }
 .portfolio-validation { border-top: 1px solid var(--portfolio-rule); margin: 4px 0 0; padding-top: 10px; color: var(--portfolio-espresso); font-size: 16px; line-height: 1.35; font-weight: 750; }
+
+@font-face {
+  font-family: 'Josefin Sans';
+  src: url('./portfolio-josefin-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+.portfolio-hero h1 {
+  font-family: 'Josefin Sans', 'Inter Portfolio', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.portfolio-shell .site-group-heading,
+.portfolio-shell .site-heading .site-strong {
+  font-family: 'Josefin Sans', 'Inter Portfolio', system-ui, sans-serif;
+  font-weight: 700;
+}
 </style>
 </head>
 <body>
