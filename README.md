@@ -1,8 +1,7 @@
-# Portfolio
+# julianemarques.github.io
 
-Hello you! How's everything?
+Personal portfolio of Juliane Marques, AI Engineer focused on LLM apps, RAG and evaluation.
 
-Here it's my first complete page on Vanilla Javascript, hardcoded!
-I really enjoy a beautiful view, since I am a climber and like to look at landscapes, but also on web pages! So i tryed hard to let it just the way I like and that represents me as a person.
+**Live:** https://julianemarques.github.io
 
-Hope you enjoy it!
+Static HTML and CSS, deployed with GitHub Pages. Fonts: Josefin Sans and Inter (SIL Open Font License).
