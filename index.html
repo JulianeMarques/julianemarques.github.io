@@ -3,6 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('portfolio-theme');
+    if (saved !== 'dark' && saved !== 'light') {
+      saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = saved;
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+  }
+})();
+</script>
 <title>Juliane Marques | AI Engineer</title>
 <link rel="icon" href="./favicon.ico" type="image/x-icon">
 <style>
@@ -19,7 +33,31 @@ html, body, #root { margin: 0; min-height: 100%; }
 body { background: #F3EDE4; }
 .portfolio-shell { max-width: 880px; margin-inline: auto; }
 .portfolio-shell header p { max-width: 64ch; }
-.portfolio-projects { display: grid; gap: 12px; }
+.portfolio-carousel { min-width: 0; }
+.portfolio-projects-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.portfolio-arrows { display: none; gap: 8px; }
+.portfolio-arrows[hidden], .portfolio-dots[hidden] { display: none; }
+.portfolio-arrow { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid #d9c8b5; border-radius: 50%; background: transparent; color: #79501E; font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
+.portfolio-arrow:hover { border-color: #C08A3E; }
+.portfolio-arrow:focus-visible { outline: 2px solid #79501E; outline-offset: 3px; }
+.portfolio-arrow[disabled] { opacity: .35; cursor: default; }
+.portfolio-track { min-width: 0; display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 16px; margin: -4px -2px 0; scrollbar-width: none; }
+.portfolio-track::-webkit-scrollbar { display: none; }
+.portfolio-track > .portfolio-project { flex: 0 0 100%; scroll-snap-align: start; }
+.portfolio-track:focus-visible { outline: 2px solid #79501E; outline-offset: 4px; }
+.portfolio-card { position: relative; }
+.portfolio-card .portfolio-card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.portfolio-card .portfolio-link a { position: relative; z-index: 1; }
+.portfolio-card .portfolio-link a.portfolio-card-link { position: static; }
+.portfolio-card:has(.portfolio-card-link:focus-visible) { outline: 2px solid #79501E; outline-offset: 3px; }
+.portfolio-card .portfolio-card-link:focus-visible { outline: none; }
+.portfolio-dots { display: flex; justify-content: center; gap: 2px; margin-block-start: 2px; }
+.portfolio-dot { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 26px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.portfolio-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #d9c8b5; transition: background-color .2s ease, transform .2s ease; }
+.portfolio-dot[aria-current="true"]::before { background: #C08A3E; transform: scale(1.35); }
+.portfolio-dot:focus-visible { outline: 2px solid #79501E; outline-offset: -2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .portfolio-track { scroll-behavior: auto; } .portfolio-dot::before { transition: none; } }
+@media (min-width: 768px) { .portfolio-arrows { display: flex; } .portfolio-track { align-items: stretch; } .portfolio-track > .portfolio-project { flex-basis: calc((100% - 16px) / 2); } }
 .portfolio-project { border: 1px solid #d9c8b5; border-radius: 8px; min-width: 0; padding: 16px; }
 .portfolio-project:first-child { border-top: 3px solid #C08A3E; padding-top: 14px; }
 .portfolio-result { margin-block: 12px 4px; border-inline-start: 2px solid #d9c8b5; padding-inline-start: 12px; }
@@ -29,7 +67,6 @@ body { background: #F3EDE4; }
 .portfolio-link a, .portfolio-contact a { display: inline-flex; min-height: 44px; align-items: center; max-width: 100%; }
 .portfolio-contact { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 @media (min-width: 768px) {
-  .portfolio-projects { grid-template-columns: 1.24fr 1fr; gap: 16px; }
   .portfolio-project { padding: 22px; }
   .portfolio-project:first-child { padding-top: 20px; }
 }
@@ -91,7 +128,6 @@ html:has(.portfolio-shell), body:has(.portfolio-shell), .site-card:has(.portfoli
   .portfolio-hero { grid-template-columns: 150px minmax(0, 1fr); gap: 13px 28px; padding-bottom: 21px; }
   .portfolio-hero .portfolio-portrait { grid-row: span 2; align-self: start; }
   .portfolio-hero .portfolio-intro { grid-column: 2; }
-  .portfolio-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
   .portfolio-project { align-self: stretch; display: flex; flex-direction: column; }
   .portfolio-shell .portfolio-project .site-text { display: flex; flex: 1; flex-direction: column; gap: 8px; }
   .portfolio-project .portfolio-link { margin-top: auto; padding-top: 6px; }
@@ -118,9 +154,214 @@ html:has(.portfolio-shell), body:has(.portfolio-shell), .site-card:has(.portfoli
   font-family: 'Josefin Sans', 'Inter Portfolio', system-ui, sans-serif;
   font-weight: 700;
 }
+
+/* Light and dark theme */
+.portfolio-theme-bar { display: flex; justify-content: flex-end; margin-block: -6px -2px; }
+.portfolio-theme-toggle { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 13px 6px 11px; border: 1px solid var(--portfolio-rule); border-radius: 999px; background: transparent; color: var(--portfolio-espresso); font: inherit; font-size: 14px; font-weight: 750; line-height: 1; cursor: pointer; }
+.portfolio-theme-toggle:hover { border-color: var(--portfolio-caramel); }
+.portfolio-theme-toggle:focus-visible { outline: 2px solid var(--portfolio-link-text); outline-offset: 3px; }
+.portfolio-theme-toggle svg { display: block; width: 15px; height: 15px; }
+.portfolio-theme-toggle .portfolio-theme-sun { display: none; }
+html[data-theme="dark"] .portfolio-theme-toggle .portfolio-theme-sun { display: block; }
+html[data-theme="dark"] .portfolio-theme-toggle .portfolio-theme-moon { display: none; }
+html[data-theme="dark"] { color-scheme: dark; background: #17110E; }
+html[data-theme="dark"]:has(.portfolio-shell), html[data-theme="dark"] body, html[data-theme="dark"] body:has(.portfolio-shell), html[data-theme="dark"] .site-card:has(.portfolio-shell) { background: #17110E; }
+html[data-theme="dark"] .portfolio-shell { --portfolio-cream: #17110E; --portfolio-espresso: #F2E9DC; --portfolio-caramel: #D9A45B; --portfolio-taupe: #B4A392; --portfolio-link-text: #EBC59A; --portfolio-rule: #3C2D24; }
+html[data-theme="dark"] .portfolio-arrow { border-color: var(--portfolio-rule); color: var(--portfolio-link-text); }
+html[data-theme="dark"] .portfolio-arrow:hover { border-color: var(--portfolio-caramel); }
+html[data-theme="dark"] .portfolio-dot::before { background: var(--portfolio-rule); }
+html[data-theme="dark"] .portfolio-dot[aria-current="true"]::before { background: var(--portfolio-caramel); }
+html[data-theme="dark"] .portfolio-arrow:focus-visible, html[data-theme="dark"] .portfolio-track:focus-visible, html[data-theme="dark"] .portfolio-dot:focus-visible, html[data-theme="dark"] .portfolio-card:has(.portfolio-card-link:focus-visible), html[data-theme="dark"] .portfolio-shell .site-link:focus-visible { outline-color: var(--portfolio-link-text); }
 </style>
 </head>
 <body>
-<main class="site-card" dir="auto" lang="en"><div class="portfolio-shell"><header class="portfolio-hero"><img alt="Portrait of Juliane Marques" class="portfolio-portrait" height="640" src="./portfolio-portrait.webp" width="640"/><div class="portfolio-identity"><h1>Juliane Marques</h1><p class="portfolio-role">AI Engineer · LLM apps, RAG &amp; evaluation</p></div><p class="portfolio-intro">I'm a full stack engineer building LLM features for real users. I design prompts, retrieval and guardrails, and I test AI behavior with evals before it ships.</p></header><section aria-labelledby="selected-projects" class="site-group"><h2 class="site-group-heading" id="selected-projects">Selected projects</h2><div class="portfolio-projects"><article class="portfolio-project"><div class="site-text"><div class="site-heading"><span class="site-strong">Support Ticket Classification Lab</span><span class="site-secondary">01 / LLM evaluation</span></div><p class="site-p">A Node.js lab that compares prompt versions for support ticket classification using a repeatable eval. Includes an offline scorer and optional runs against the Claude API.</p><div class="portfolio-result"><p class="site-p"><strong>What it shows:</strong> how to turn a prompt change into a measurable before-and-after, and where a small test set stops being evidence.</p></div><p class="portfolio-validation">Tested on Qwen2.5 1.5B (local): <span style="white-space: nowrap">17 → 19 of 24</span></p><div class="portfolio-link"><a class="site-link" href="https://github.com/JulianeMarques/support-ticket-classification-lab" rel="noopener noreferrer" target="_blank">Read the lab case study</a></div></div></article><article class="portfolio-project"><div class="site-text"><div class="site-heading"><span class="site-strong">Secret Santa Draw</span><span class="site-secondary">02 / Web app</span></div><p class="site-p">A React and TypeScript app for drawing Secret Santa names, with tests written using Jest and React Testing Library.</p><p class="portfolio-validation">13 tests passing · React, TypeScript, Recoil</p><div class="portfolio-link"><a class="site-link" href="https://jest-sorteador-de-amigo-secreto.vercel.app" rel="noopener noreferrer" target="_blank">Try the live demo</a><a class="site-link" href="https://github.com/JulianeMarques/jest-sorteador-de-amigo-secreto/blob/master/README.md" rel="noopener noreferrer" target="_blank">See the app and tests on GitHub</a></div></div></article></div></section><section aria-labelledby="up-next" class="site-group"><h2 class="site-group-heading" id="up-next">Up next</h2><ul class="portfolio-roadmap"><li><strong>RAG over technical docs:</strong> retrieval, citations and answer-quality evals.</li><li><strong>MCP server in TypeScript:</strong> exposing tools to AI assistants.</li></ul></section><div class="portfolio-about"><section aria-labelledby="about-and-contact" class="site-group"><h2 class="site-group-heading" id="about-and-contact">About and contact</h2><div class="site-text"><p class="site-p">TypeScript, React, Node.js and Python. In my portfolio I share the code, what I tested, and what I learned.</p><p class="site-p"><span class="portfolio-location">Brazil → Singapore · Remote</span></p><nav aria-label="Find Juliane online" class="portfolio-contact"><a class="site-link" href="https://github.com/JulianeMarques" rel="noopener noreferrer" target="_blank">GitHub</a><a class="site-link" href="https://www.linkedin.com/in/julianemarques/" rel="noopener noreferrer" target="_blank">LinkedIn</a><a class="site-link" href="mailto:mqs.juliane@gmail.com" rel="noopener noreferrer" target="_blank">Email</a></nav></div></section></div></div></main>
+<main class="site-card" dir="auto" lang="en"><div class="portfolio-shell">
+<div class="portfolio-theme-bar">
+<button type="button" class="portfolio-theme-toggle" id="portfolio-theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+<svg class="portfolio-theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+<svg class="portfolio-theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+<span class="portfolio-theme-label">Dark</span>
+</button>
+</div><header class="portfolio-hero"><img alt="Portrait of Juliane Marques" class="portfolio-portrait" height="640" src="./portfolio-portrait.webp" width="640"/><div class="portfolio-identity"><h1>Juliane Marques</h1><p class="portfolio-role">AI Engineer · LLM apps, RAG &amp; evaluation</p></div><p class="portfolio-intro">I'm a full stack engineer building LLM features for real users. I design prompts, retrieval and guardrails, and I test AI behavior with evals before it ships.</p></header><section aria-labelledby="selected-projects" class="site-group">
+<div class="portfolio-projects-head">
+<h2 class="site-group-heading" id="selected-projects">Selected projects</h2>
+<div class="portfolio-arrows" data-carousel-arrows hidden>
+<button type="button" class="portfolio-arrow" data-dir="-1" aria-label="Previous projects">&#8592;</button>
+<button type="button" class="portfolio-arrow" data-dir="1" aria-label="Next projects">&#8594;</button>
+</div>
+</div>
+<div class="portfolio-carousel" data-carousel>
+<div class="portfolio-track" data-carousel-track role="group" aria-label="Selected projects, scrollable" tabindex="0">
+<article class="portfolio-project portfolio-card">
+<div class="site-text">
+<div class="site-heading">
+<span class="site-strong">Ticket Triage UI</span>
+<span class="site-secondary">01 / Product UI</span>
+</div>
+<p class="site-p">A support-ticket triage screen that runs entirely in the browser: rule-based routing with the confidence and margin on screen next to the decision, plus schema validation of the classifier output.</p>
+<div class="portfolio-result">
+<p class="site-p">
+<strong>What it shows:</strong> how to make a routing decision auditable instead of a label appearing out of nowhere.</p>
+</div>
+<p class="portfolio-validation">React, TypeScript · no API</p>
+<div class="portfolio-link">
+<a class="site-link portfolio-card-link" href="https://julianemarques.github.io/ticket-triage-ui/" rel="noopener noreferrer" target="_blank">Try the live demo</a>
+<a class="site-link" href="https://github.com/JulianeMarques/ticket-triage-ui" rel="noopener noreferrer" target="_blank">See the code on GitHub</a>
+</div>
+</div>
+</article>
+<article class="portfolio-project portfolio-card">
+<div class="site-text">
+<div class="site-heading">
+<span class="site-strong">Secret Santa Draw</span>
+<span class="site-secondary">02 / Web app</span>
+</div>
+<p class="site-p">A React and TypeScript app for drawing Secret Santa names, with tests written using Jest and React Testing Library.</p>
+<p class="portfolio-validation">13 tests passing · React, TypeScript, Recoil</p>
+<div class="portfolio-link">
+<a class="site-link portfolio-card-link" href="https://jest-sorteador-de-amigo-secreto.vercel.app" rel="noopener noreferrer" target="_blank">Try the live demo</a>
+<a class="site-link" href="https://github.com/JulianeMarques/jest-sorteador-de-amigo-secreto/blob/master/README.md" rel="noopener noreferrer" target="_blank">See the app and tests on GitHub</a>
+</div>
+</div>
+</article>
+<article class="portfolio-project portfolio-card">
+<div class="site-text">
+<div class="site-heading">
+<span class="site-strong">Support Ticket Classification Lab</span>
+<span class="site-secondary">03 / LLM evaluation</span>
+</div>
+<p class="site-p">A Node.js lab that compares prompt versions for support ticket classification using a repeatable eval. Includes an offline scorer and optional runs against the Claude API.</p>
+<div class="portfolio-result">
+<p class="site-p">
+<strong>What it shows:</strong> how to turn a prompt change into a measurable before-and-after, and where a small test set stops being evidence.</p>
+</div>
+<p class="portfolio-validation">Tested on Qwen2.5 1.5B (local): <span style="white-space: nowrap">17 → 19 of 24</span>
+</p>
+<div class="portfolio-link">
+<a class="site-link portfolio-card-link" href="https://github.com/JulianeMarques/support-ticket-classification-lab" rel="noopener noreferrer" target="_blank">Read the lab case study</a>
+</div>
+</div>
+</article>
+</div>
+<div class="portfolio-dots" data-carousel-dots hidden></div>
+</div>
+</section><section aria-labelledby="up-next" class="site-group"><h2 class="site-group-heading" id="up-next">Up next</h2><ul class="portfolio-roadmap"><li><strong>RAG over technical docs:</strong> retrieval, citations and answer-quality evals.</li><li><strong>MCP server in TypeScript:</strong> exposing tools to AI assistants.</li></ul></section><div class="portfolio-about"><section aria-labelledby="about-and-contact" class="site-group"><h2 class="site-group-heading" id="about-and-contact">About and contact</h2><div class="site-text"><p class="site-p">TypeScript, React, Node.js and Python. In my portfolio I share the code, what I tested, and what I learned.</p><p class="site-p"><span class="portfolio-location">Brazil → Singapore · Remote</span></p><nav aria-label="Find Juliane online" class="portfolio-contact"><a class="site-link" href="https://github.com/JulianeMarques" rel="noopener noreferrer" target="_blank">GitHub</a><a class="site-link" href="https://www.linkedin.com/in/julianemarques/" rel="noopener noreferrer" target="_blank">LinkedIn</a><a class="site-link" href="mailto:mqs.juliane@gmail.com" rel="noopener noreferrer" target="_blank">Email</a></nav></div></section></div></div></main>
+<script>
+(function () {
+  var root = document.querySelector('[data-carousel]');
+  if (!root) return;
+  var track = root.querySelector('[data-carousel-track]');
+  var cards = Array.prototype.slice.call(track.querySelectorAll('.portfolio-project'));
+  var arrows = document.querySelector('[data-carousel-arrows]');
+  var dotsBox = root.querySelector('[data-carousel-dots]');
+  var prevBtn = arrows.querySelector('[data-dir="-1"]');
+  var nextBtn = arrows.querySelector('[data-dir="1"]');
+  var dots = [];
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function gapSize() { return parseFloat(getComputedStyle(track).columnGap) || 16; }
+  function padStart() { return parseFloat(getComputedStyle(track).paddingLeft) || 0; }
+  function maxScroll() { return Math.max(0, track.scrollWidth - track.clientWidth); }
+  function cardOffset(i) {
+    return cards[i].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft - padStart();
+  }
+  function visibleCount() {
+    if (!cards.length) return 1;
+    var unit = cards[0].getBoundingClientRect().width + gapSize();
+    return Math.max(1, Math.floor((track.clientWidth + gapSize()) / unit));
+  }
+  function pageCount() { return Math.max(1, Math.ceil(cards.length / visibleCount())); }
+  function pageTarget(page) {
+    var first = Math.min(cards.length - 1, page * visibleCount());
+    return Math.min(maxScroll(), Math.max(0, cardOffset(first)));
+  }
+  function currentPage() {
+    var best = 0, bestDistance = Infinity;
+    for (var page = 0; page < pageCount(); page += 1) {
+      var distance = Math.abs(pageTarget(page) - track.scrollLeft);
+      if (distance < bestDistance) { bestDistance = distance; best = page; }
+    }
+    return best;
+  }
+  function scrollToPage(page, smooth) {
+    track.scrollTo({ left: pageTarget(Math.max(0, Math.min(page, pageCount() - 1))), behavior: smooth && !reduce.matches ? 'smooth' : 'auto' });
+  }
+  function update() {
+    var page = currentPage();
+    prevBtn.disabled = track.scrollLeft <= 2;
+    nextBtn.disabled = track.scrollLeft >= maxScroll() - 2;
+    dots.forEach(function (dot, n) {
+      if (n === page) { dot.setAttribute('aria-current', 'true'); }
+      else { dot.removeAttribute('aria-current'); }
+    });
+  }
+  function buildDots() {
+    var pages = pageCount();
+    if (dots.length === pages) { return; }
+    dotsBox.innerHTML = '';
+    dots = [];
+    for (var page = 0; page < pages; page += 1) {
+      var first = page * visibleCount() + 1;
+      var last = Math.min(cards.length, first + visibleCount() - 1);
+      var label = first === last ? 'Show project ' + first + ' of ' + cards.length : 'Show projects ' + first + ' to ' + last + ' of ' + cards.length;
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'portfolio-dot';
+      dot.setAttribute('aria-label', label);
+      (function (target) { dot.addEventListener('click', function () { scrollToPage(target, true); afterScroll(); }); })(page);
+      dotsBox.appendChild(dot);
+      dots.push(dot);
+    }
+  }
+  function build() {
+    var scrollable = maxScroll() > 2;
+    arrows.hidden = !scrollable;
+    dotsBox.hidden = !scrollable;
+    if (scrollable) { buildDots(); }
+    update();
+  }
+  function afterScroll() { window.setTimeout(update, 420); }
+  prevBtn.addEventListener('click', function () { scrollToPage(currentPage() - 1, true); afterScroll(); });
+  nextBtn.addEventListener('click', function () { scrollToPage(currentPage() + 1, true); afterScroll(); });
+  track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+  if ('onscrollend' in window) { track.addEventListener('scrollend', update); }
+  window.addEventListener('resize', build);
+  build();
+})();
+</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('portfolio-theme-toggle');
+  if (!btn) return;
+  var label = btn.querySelector('.portfolio-theme-label');
+  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function savedTheme() {
+    try {
+      var v = localStorage.getItem('portfolio-theme');
+      return (v === 'dark' || v === 'light') ? v : null;
+    } catch (e) { return null; }
+  }
+  function sync() {
+    var dark = root.dataset.theme === 'dark';
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    if (label) { label.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  btn.addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('portfolio-theme', next); } catch (e) {}
+    sync();
+  });
+  if (media) {
+    var onMedia = function (event) {
+      if (!savedTheme()) { root.dataset.theme = event.matches ? 'dark' : 'light'; sync(); }
+    };
+    if (media.addEventListener) { media.addEventListener('change', onMedia); } else if (media.addListener) { media.addListener(onMedia); }
+  }
+  sync();
+})();
+</script>
 </body>
 </html>
