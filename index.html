@@ -91,6 +91,7 @@ a { color: inherit; }
 .card .copy p:not(.kind) { margin-top: 16px; }
 .card .facts { font-weight: 650; }
 .go { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 22px; }
+.output { background: var(--blazer); color: #1C120A; }
 .triage { background: var(--hair); color: var(--shirt); }
 .triage .kind { color: var(--gold); }
 :root[data-theme="dark"] .triage { background: #33241A; }
@@ -213,7 +214,14 @@ a { color: inherit; }
 <section class="gallery" id="projects" aria-labelledby="projects-title">
 <div class="wrap"><h2 class="rise" id="projects-title">Selected projects</h2></div>
 <div class="track" id="track" role="group" aria-label="Selected projects, scrollable" tabindex="0">
-<article class="card triage on" aria-label="Ticket Triage UI">
+<article class="card output on" aria-label="Structured Output Playground">
+<div class="copy"><p class="kind">Structured Output Playground</p><h3>A model answer you can validate.</h3>
+<p>A model answers with JSON, and a validator decides whether the record can be stored. When it cannot, the problems go back as a repair message and the model answers again. The answers are staged; the parser, the validator and the retry loop are real.</p>
+<p class="facts">46 tests passing · React, TypeScript · no API key</p>
+<div class="go"><a class="btn" href="https://julianemarques.github.io/structured-output-playground/" rel="noopener noreferrer" target="_blank">Try the live demo</a><a class="more" href="https://github.com/JulianeMarques/structured-output-playground" rel="noopener noreferrer" target="_blank">Code on GitHub</a></div></div>
+<div class="shot"><img src="./project-structured-output.webp" width="1400" height="826" alt="Structured Output Playground with a night nautical chart of a turtle nesting beach"></div>
+</article>
+<article class="card triage" aria-label="Ticket Triage UI">
 <div class="copy"><p class="kind">Ticket Triage UI</p><h3>A routing decision you can audit.</h3>
 <p>A support-ticket triage screen that runs entirely in the browser: rule-based routing with the confidence and margin on screen next to the decision, plus schema validation of the classifier output.</p>
 <p class="facts">React, TypeScript · no API</p>
