@@ -4,4 +4,4 @@ Personal portfolio of Juliane Marques, AI Engineer focused on LLM apps, RAG and 
 
 **Live:** https://julianemarques.github.io
 
-Static HTML and CSS, deployed with GitHub Pages. Fonts: Josefin Sans and Inter (SIL Open Font License).
+Static HTML, CSS and JavaScript, deployed with GitHub Pages. Font: Inter (SIL Open Font License).
