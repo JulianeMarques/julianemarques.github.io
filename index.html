@@ -91,6 +91,8 @@ a { color: inherit; }
 .card .copy p:not(.kind) { margin-top: 16px; }
 .card .facts { font-weight: 650; }
 .go { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 22px; }
+.guide { background: var(--walnut); color: var(--shirt); }
+.guide .kind { color: var(--gold); }
 .output { background: var(--blazer); color: #1C120A; }
 .triage { background: var(--hair); color: var(--shirt); }
 .triage .kind { color: var(--gold); }
@@ -214,7 +216,14 @@ a { color: inherit; }
 <section class="gallery" id="projects" aria-labelledby="projects-title">
 <div class="wrap"><h2 class="rise" id="projects-title">Selected projects</h2></div>
 <div class="track" id="track" role="group" aria-label="Selected projects, scrollable" tabindex="0">
-<article class="card output on" aria-label="Structured Output Playground">
+<article class="card guide on" aria-label="English Field Guide">
+<div class="copy"><p class="kind">English Field Guide</p><h3>A correction that explains the rule.</h3>
+<p>Write one sentence in English and get the correction, the rule behind it and a short exercise. Every model answer is checked before it reaches the screen, and I chose the prompt by comparing versions on the same sentences.</p>
+<p class="facts">13 of 13 mistakes fixed in the final test · React, TypeScript · Gemma 4 on Cloudflare Workers</p>
+<div class="go"><a class="btn light" href="https://english-field-guide.mqs-juliane.workers.dev" rel="noopener noreferrer" target="_blank">Try the live demo</a><a class="more" href="https://github.com/JulianeMarques/english-field-guide" rel="noopener noreferrer" target="_blank">Code on GitHub</a></div></div>
+<div class="shot"><img src="./project-english-field-guide.webp" width="1400" height="826" alt="English Field Guide correcting a question under an erupting volcano, with a hiker at the top of the trail"></div>
+</article>
+<article class="card output" aria-label="Structured Output Playground">
 <div class="copy"><p class="kind">Structured Output Playground</p><h3>A model answer you can validate.</h3>
 <p>A model answers with JSON, and a validator decides whether the record can be stored. When it cannot, the problems go back as a repair message and the model answers again. The answers are staged; the parser, the validator and the retry loop are real.</p>
 <p class="facts">46 tests passing · React, TypeScript · no API key</p>
